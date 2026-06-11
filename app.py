@@ -4,9 +4,9 @@ from io import BytesIO
 from datetime import datetime
 
 # 1. 웹페이지 설정
-st.set_page_config(page_title="물류 출고내역 분석기", layout="centered")
+st.set_page_config(page_title="오토백 출고내역 분석기", layout="centered")
 
-st.title("📊 출고내역 자동 분석 프로그램")
+st.title("오토백 출고내역 분석 프로그램")
 st.write("엑셀 파일을 업로드하고 '분석 시작' 버튼을 클릭하세요.")
 
 # 2. 파일 업로드 섹션
@@ -16,7 +16,7 @@ if uploaded_file is not None:
     st.success("파일이 업로드되었습니다!")
 
     # 3. 분석 시작 버튼
-    if st.button("🚀 분석 시작"):
+    if st.button("분석 시작"):
         try:
             # 로딩 바 표시
             with st.spinner('데이터를 분석 중입니다...'):
@@ -83,11 +83,11 @@ if uploaded_file is not None:
                 today_str = datetime.now().strftime('%Y%m%d')
 
                 st.balloons()  # 성공 축하 풍선 효과
-                st.success("✅ 분석이 완료되었습니다!")
+                st.success("분석 완료")
 
                 # 5. 다운로드 버튼 표시
                 st.download_button(
-                    label="📥 가공된 엑셀 파일 다운로드",
+                    label="📥 엑셀 파일 다운로드",
                     data=processed_data,
                     file_name=f"분석결과_{today_str}.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
